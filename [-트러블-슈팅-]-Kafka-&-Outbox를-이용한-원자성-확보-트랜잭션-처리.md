@@ -54,7 +54,3 @@
         ```
 
     </aside>
-
-- `Producer & Consumer` 간의 타입 일치 및 직렬화 역직렬화 문제 해결
-
-    <aside>
