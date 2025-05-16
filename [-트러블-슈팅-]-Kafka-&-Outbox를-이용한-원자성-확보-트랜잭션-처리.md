@@ -42,15 +42,14 @@
         ```java
          List<CompletableFuture<Outbox>> futures = pendingOutboxes.stream()
                                    .map(outbox -> {
-                                       String topic = Objects.requireNonNull(outbox.getEventType()).getTopic();
-                                       String key = outbox.getAggregateId().toString();
-                                       String payload = outbox.getPayload();
+                                           String topic = Objects.requireNonNull(outbox.getEventType()).getTopic();
+                                           String key = outbox.getAggregateId().toString();
+                                           String payload = outbox.getPayload();
         
-                                       ProducerRecord<String, String> record = new ProducerRecord<>(topic,key,payload);
-                                       if (traceId != null) {
-                                           record.headers().add(TRACE_ID,traceId.getBytes(StandardCharsets.UTF_8));
-                                       }
+                                           ProducerRecord<String, String> record = new ProducerRecord<>(topic,key,payload);
+                      
+                                           if (traceId != null) {
+                                               record.headers().add(TRACE_ID,traceId.getBytes(StandardCharsets.UTF_8));
+                                           }
                                        return kafkaTemplate.send(record)
         ```
-
-    </aside>
